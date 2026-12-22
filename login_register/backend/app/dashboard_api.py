@@ -16,6 +16,8 @@ from pydantic import BaseModel, Field
 from pymongo.errors import DuplicateKeyError, PyMongoError
 from starlette.responses import StreamingResponse
 
+from .chatbot.routes import create_chatbot_router
+
 
 MAX_DASHBOARD_RECORDS = 5000
 MANAGER_ROLES = {"owner", "admin", "manager", "agency manager", "agency admin", "creditor admin", "creditor finance", "finance"}
@@ -1650,5 +1652,7 @@ def create_dashboard_router(db: Any, get_current_user: Any) -> APIRouter:
             "name": str(_first(item, "tradeName", "legalName", "name", "trade_name", "legal_name", default="Unnamed debtor")),
             "email": str(_first(item, "email", default="")),
         } for item in debtors]}
+
+    router.include_router(create_chatbot_router(get_context, _overview))
 
     return router
