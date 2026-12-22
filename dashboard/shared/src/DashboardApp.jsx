@@ -25,6 +25,7 @@ import {
 import { apiRequest, setAdminRequestContext } from './lib/api';
 import { initials } from './lib/format';
 import { JellyfishCompanion } from './components/RoleCompanions';
+import CollectFlowAssistant from '../../chatbot/src/CollectFlowAssistant.jsx';
 import CreditorOverview from '../../creditor/src/pages/CreditorOverview.jsx';
 import DebtorInvitations from '../../creditor/src/pages/DebtorInvitations.jsx';
 import AgencyOverview from '../../agency/src/pages/AgencyOverview.jsx';
@@ -445,6 +446,7 @@ export default function DashboardApp({ dashboardKind = 'auto' }) {
         : <div className="min-w-0">{pageContent}</div>}
     </main>
     {activeAccountType === 'debtor' && page !== 'admin' && <FixedJellyfish dark={dark} hidden={companionsHidden} />}
+    {page !== 'admin' && <CollectFlowAssistant key={`${activeAccountType}-${activeUser.id}-${activeUser.organization_id}`} />}
   </div>;
 }
 
