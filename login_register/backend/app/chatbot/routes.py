@@ -8,7 +8,6 @@ from urllib.request import Request as UrlRequest, urlopen
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
-
 class ChatMessage(BaseModel):
     role: Literal["user", "model"]
     content: str = Field(min_length=1, max_length=4000)
