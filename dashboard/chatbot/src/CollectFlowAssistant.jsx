@@ -3,6 +3,7 @@ import { apiRequest } from '../../shared/src/lib/api';
 
 const WELCOME = 'Hi! Ask me anything about CollectFlow.';
 
+
 const css = `
 .cf-bot{position:fixed;left:16px;bottom:16px;z-index:1000;font:15px/1.45 system-ui,sans-serif;color:#14281f}
 .cf-bot button{font:inherit;cursor:pointer;border:0;border-radius:8px;background:#0f5c45;color:#fff;padding:10px 14px}
